@@ -1,6 +1,6 @@
 # Segue
 
-Context for Claude Code. Last updated Nov 30, 2026.
+Context for Claude Code. Last updated Dec 3, 2026.
 
 ## What this is
 
@@ -12,7 +12,7 @@ Main question: How might we help people move between activities with music that 
 
 ## How to work with me
 
-- Guide me and explain your reasoning. I prefer to build independently, so ask before writing a whole feature for me.
+- Default: guide me and explain your reasoning. I prefer to build independently, so ask before writing a whole feature for me. Exception: on Dec 3 I asked Claude to just build the scaffold. When I say "just build", build without guiding.
 - Keep it warm, casual and concise.
 - No em dashes in written content.
 - Don't commit or push unless I ask.
@@ -20,7 +20,21 @@ Main question: How might we help people move between activities with music that 
 
 ## Current step
 
-Spike finished Nov 30. Next: write the flow and spec from the Figma wireframes (Nov 30 to Dec 1).
+Dec 3: hi-fi design is done (see Design reference) and the app scaffold is built. Not yet run against real Spotify keys.
+
+Built (scaffold):
+- Backend (`backend/`, FastAPI, SQLite): occasions CRUD and reorder, quick-card fields, `/switch` (Gemini picks, Spotify search, linked playlists, recent-play filter, mix, play), player controls, thumbs ratings, Spotify login/status/devices/playlists, calendar status placeholder. 15 tests pass.
+- Frontend (`frontend/`, Vite, React, TypeScript): design tokens, icon set, logo mark, UI kit, and the screens Connect (A1), Home (B1), Quick card (A3), Now playing (B3), with the Undo toast (B5).
+- Run steps are in README.md.
+
+Next, in order:
+1. Run it with real Spotify keys. The backend runs on port 8888 and the redirect URI is `http://127.0.0.1:8888/callback` (same as the spike, so the dashboard needs no change).
+2. Screens not built yet: Settings (C3a/b), Your occasions (A2), Add an occasion (E1), Add playlists (A4), Building your set (B2), Switch occasion (B4), and the error states D1, D2, D4, E3 to E5. The API already returns codes for no_device, premium_needed and set_build_failed.
+3. Google Calendar (OAuth, calendar picker, events).
+4. Check Spotify's brand rules and add the official logo next to the "Listen on Spotify" link.
+5. Pink is only for the logo, the Undo action on Ink and rare accents. Do not use it for body text (2.5:1 on Paper).
+
+Design decisions not in code yet: body line-height 145% (applied in CSS), logo glass tile effect (Figma only).
 
 Spike result (`spike.py`), all checks passed:
 - Logs in to Spotify, searches for one song and plays it on a real device.
@@ -32,10 +46,10 @@ Setup:
 - Repo cloned from https://github.com/JenniferTjen/segue.
 - `.gitignore` covers `.env`, `.cache`, `.venv/` and `__pycache__/`.
 - `.venv` has `spotipy` 2.26.0 and `python-dotenv`. It runs Python 3.9.6 (the macOS one), so rebuild it on 3.11 or newer before the FastAPI step.
-- `.env` holds `SPOTIPY_CLIENT_ID`, `SPOTIPY_CLIENT_SECRET` and `SPOTIPY_REDIRECT_URI=http://127.0.0.1:8888/callback`.
-- Scopes: `user-read-playback-state`, `user-modify-playback-state`, `playlist-read-private`, `playlist-read-collaborative`. Spotipy asks for a new login by itself when scopes change, so `.cache` doesn't need deleting.
+- `.env` holds `SPOTIPY_CLIENT_ID`, `SPOTIPY_CLIENT_SECRET` and `SPOTIPY_REDIRECT_URI`. Both the spike and the app use `http://127.0.0.1:8888/callback`. See `.env.example`.
+- Scopes: `user-read-playback-state`, `user-modify-playback-state`, `playlist-read-private`, `playlist-read-collaborative`, and (added in the app, Dec 3) `user-read-private` so the account plan (premium or free) is visible. Spotipy asks for a new login by itself when scopes change, so `.cache` doesn't need deleting.
 
-Planned stack after the spike: Python with FastAPI on the backend, React on the frontend.
+Stack: Python with FastAPI on the backend, React (Vite, TypeScript) on the frontend. Python 3.10 or newer works for the app; the spike venv (3.9) must be rebuilt.
 
 ## MVP
 
@@ -87,13 +101,17 @@ Later idea: connectors for YouTube and Apple Music (terms not checked).
 - Nov 30 to Dec 1: flow, spec and spike
 - Dec 2 to 4: tap switching, quick card, thumbs, recent-play filter, optional calendar, then playlists
 - Dec 5 to 6: Gemini picks and playback
-- Dec 7 to 8: brand the screen (fonts: Oi and Azeret Mono)
+- Dec 7 to 8: brand the screen (design is already done: Instrument Serif and Instrument Sans, Ink / Stone / Pink palette; Oi only appears if the wordmark uses it)
 - Dec 9: real-day test (do people tap to switch? do picks feel fresh?)
 - Dec 10: demo and case study notes
 
 ## Design reference
 
-Figma wireframes: https://www.figma.com/design/eQ4DsmXoVOmuZH3pLZGGye/Segue?node-id=106-87
+Figma file: https://www.figma.com/design/eQ4DsmXoVOmuZH3pLZGGye/Segue
+- Wireframes page: node 106-87.
+- DESIGN page: hi-fi v3 screens, built from the Components page (icons, buttons, chips, fields, activity pill, occasion tile, toast, toggle, settings row, calendar option, logo mark, lockup).
+- Tokens: colours Ink #23241F, Paper #FAF9F6, Card #F2F0EA, Line #E4E1D8, Taupe #CDC5B1, Secondary #6E6C60, Accent Wash #FFD7DF, Accent Mark #DB4C77. Type: Instrument Serif for headings, Instrument Sans for the rest. 20px side margins and vertical rhythm. Icons 1.2 stroke. Tokens live in `frontend/src/styles/tokens.css`.
+- The decisions log (Segue-design-decisions.md) is kept outside this repo.
 
 ## Case study
 

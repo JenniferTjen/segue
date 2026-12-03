@@ -1,0 +1,188 @@
+/* ---------- Icon Button ---------- */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  padding: 0;
+  flex: none;
+}
+.icon-btn[data-style="ink"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.icon-btn[data-style="quiet"] {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Button ---------- */
+.btn {
+  min-height: 52px;
+  padding: 0 var(--space-2xl);
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font-size: 16px;
+  font-weight: 500;
+}
+.btn[data-style="primary"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn[data-style="secondary"] {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Chip ---------- */
+.chip {
+  height: 40px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--taupe);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Field ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.field input {
+  height: 52px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--card);
+  font: inherit;
+  color: var(--ink);
+}
+.field input::placeholder {
+  color: var(--secondary);
+}
+
+/* ---------- Search bar ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  height: 52px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-full);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--secondary);
+}
+.search input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  min-width: 0;
+}
+.search input::placeholder {
+  color: var(--secondary);
+}
+.search input:focus-visible {
+  outline: none;
+}
+.search:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Occasion tile (notched corner, icon sits in the bite) ---------- */
+.tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 175 / 120;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.tile svg.tile-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tile .tile-icon {
+  position: absolute;
+  top: 8.5%;
+  right: 8.5%;
+  color: var(--ink);
+}
+.tile .tile-text {
+  position: absolute;
+  left: var(--space-lg);
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tile:active svg.tile-shape path {
+  fill: var(--line);
+}
+
+/* ---------- Activity pill ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 64px;
+  padding: 0 var(--space-xl);
+  border-radius: var(--radius-full);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.pill .heading {
+  font-size: 32px;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-xl);
+  transform: translateX(-50%);
+  width: min(362px, calc(100% - 40px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+}
+.toast button {
+  background: transparent;
+  border: 0;
+  font-weight: 500;
+  text-decoration: underline;
+  /* pink is only used for the Undo action, on Ink it clears contrast */
+  color: var(--accent-wash);
+}

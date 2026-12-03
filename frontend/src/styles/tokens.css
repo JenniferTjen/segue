@@ -1,0 +1,31 @@
+/* Design tokens from the Figma file (Ink / Stone / Pink, "v2 Neutral" mode). */
+:root {
+  /* colour */
+  --paper: #faf9f6; /* Background White */
+  --card: #f2f0ea;
+  --line: #e4e1d8;
+  --taupe: #cdc5b1; /* dividers, remaining timeline */
+  --ink: #23241f; /* text, icons, main buttons (Primary Text / Action) */
+  --secondary: #6e6c60; /* captions, 5.0:1 on Paper */
+  --accent-wash: #ffd7df; /* rare: in-progress row, Undo */
+  --accent-mark: #db4c77; /* logo mark. Never for body text (low contrast) */
+
+  /* type */
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+
+  /* space */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px; /* side margins and vertical rhythm */
+  --space-2xl: 24px;
+
+  /* radius */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --icon-stroke: 1.2;
+}
